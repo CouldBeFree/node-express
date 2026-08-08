@@ -1,0 +1,41 @@
+# Base stack — production-like and CI-friendly. Contains NO source bind mount
+# and NO hot-reload, so `docker compose -f docker-compose.yml config` is a valid
+# standalone definition. Dev conveniences live in docker-compose.override.yml.
+services:
+  api:
+    build:
+      context: .
+    image: node-express-api:latest
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      # Demo credentials for a local DB only. Real secrets would come from a
+      # secrets manager / Docker secrets — never from image ENV layers.
+      DATABASE_URL: postgres://app:app_password@postgres:5432/appdb
+    depends_on:
+      postgres:
+        # Wait until Postgres actually answers, not just until it starts.
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    # Health is defined by HEALTHCHECK in the Dockerfile; compose inherits it.
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app_password
+      POSTGRES_DB: appdb
+    volumes:
+      # Named volume => data survives `docker compose down` (without -v).
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d appdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  pgdata:

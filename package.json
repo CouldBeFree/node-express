@@ -1,18 +1,22 @@
 {
   "name": "express",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Express 5 service containerised with a multi-stage Docker build and Postgres",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node --watch index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2"
   }
 }
