@@ -1,0 +1,15 @@
+# Dev overrides — applied automatically by `docker compose up` on top of the
+# base file. Adds the things you want locally but NOT in CI/prod:
+#   * source bind mount so edits on the host are visible in the container
+#   * hot-reload via `node --watch`
+#   * the published port so the API is reachable from the host
+services:
+  api:
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+    ports:
+      - "3000:3000"
+    volumes:
+      # Bind-mount only the source; node_modules stays the image's copy.
+      - ./src:/app/src

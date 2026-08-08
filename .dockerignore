@@ -1,0 +1,32 @@
+# Dependencies — installed inside the image via `npm ci`, never copied in.
+node_modules
+
+# Version control
+.git
+.gitignore
+
+# Docker / compose files (not needed inside the image)
+Dockerfile
+Dockerfile.naive
+.dockerignore
+docker-compose.yml
+docker-compose.override.yml
+
+# Documentation
+*.md
+
+# Secrets / local environment
+.env
+.env.*
+
+# Editor / tooling
+.idea
+.vscode
+.claude
+
+# Test/coverage output
+coverage
+
+# Note: the `test/` directory is intentionally NOT ignored — the builder stage
+# needs it to run `npm test`. It is kept out of the final image by copying only
+# `src/` into the runner stage.
